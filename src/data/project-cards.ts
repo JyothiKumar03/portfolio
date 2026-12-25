@@ -35,6 +35,12 @@ export const projectCards: Record<string, ProjectCard> = {
     year: "2026",
     cover: { tone: "clay", phrase: "Where did the tokens go?", chips: ["tokens", "tools", "misses"] },
   },
+  copitch: {
+    kind: "Voice agent",
+    line: "Researches your pitch, builds the deck and presents it with you.",
+    year: "2026",
+    cover: { tone: "slate", phrase: "Pitch it together.", chips: ["research", "deck", "voice"] },
+  },
   "live-slides": {
     kind: "Voice agent",
     line: "Presents a deck from your script and takes questions mid-talk.",
@@ -84,7 +90,7 @@ export const featuredSlugs = [
   "just-jev-it",
   "agent-bridge",
   "agent-receipts",
-  "live-slides",
+  "copitch",
   "aarogya-medical-support",
   "merchant-underwriting-agent",
   "research-paper-judge",

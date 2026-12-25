@@ -12,7 +12,7 @@ export function HeroSection() {
         <div className="grid hero-grid">
           <div className="lg:col-span-5 hero-text">
             <div className="hero-top">
-              <p className="t-small">Jyothi Kumar · AI engineer, Hyderabad · available for AI builds</p>
+              <p className="t-small">Jyothi Kumar · Applied AI engineer · Hyderabad, India</p>
 
               <h1 className="h1 hero-title">
                 I build AI agents that <span className="accent-word">do the work.</span>
@@ -31,6 +31,18 @@ export function HeroSection() {
                   See the work
                 </Link>
               </div>
+
+              <ul className="hero-links">
+                <li>
+                  <a className="link" href={site.social.github} target="_blank" rel="me noreferrer">GitHub</a>
+                </li>
+                <li>
+                  <a className="link" href={site.social.linkedin} target="_blank" rel="me noreferrer">LinkedIn</a>
+                </li>
+                <li>
+                  <Link className="link" href="/resume">Résumé</Link>
+                </li>
+              </ul>
             </div>
 
             <div className="hero-foot">
@@ -42,7 +54,7 @@ export function HeroSection() {
                   </div>
                 ))}
               </dl>
-              <p className="t-small hero-role">Driving AI solutions at InspireLabs · previously software engineer, AI at ProdGain</p>
+              <p className="t-small hero-role">Leading a team of 5 at InspireLabs · previously built Myra and Sales OS at ProdGain</p>
             </div>
           </div>
 

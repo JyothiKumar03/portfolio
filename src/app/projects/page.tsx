@@ -8,6 +8,7 @@ import { projects, type Project } from "@/data/content"
 import { featuredSlugs } from "@/data/project-cards"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Projects — Jyothi Kumar",
   description: "Claude Code skills, agents, developer tools and earlier full-stack work by Jyothi Kumar.",
 }

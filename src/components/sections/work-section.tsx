@@ -9,7 +9,7 @@ const workSlugs = [
   "just-jev-it",
   "agent-bridge",
   "agent-receipts",
-  "live-slides",
+  "copitch",
   "aarogya-medical-support",
   "merchant-underwriting-agent",
 ] as const

@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header"
 import { posts } from "@/data/content"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Writing — Jyothi Kumar",
   description:
     "Field notes from shipping AI agents for research, sales and GTM, and from building my own Claude Code tools.",

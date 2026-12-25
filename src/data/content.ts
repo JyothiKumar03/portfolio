@@ -1,6 +1,7 @@
 export const site = {
+  url: "https://www.jk-ai.in",
   name: "Jyothi Kumar Dummala",
-  title: "Software Engineer / AI Engineer",
+  title: "Applied AI Engineer",
   description:
     `I build production-grade GenAI products end-to-end - provider orchestration, prompting + context engineering, RAG, fine-tuning, agentic workflows, and evaluation frameworks. \n I love to understand the domain, map the problem to a reliable solution and scale it!`,
   interest:`I have experience in shipping agents to sales, market research and GTM domains. Where I map the problems, ship agents (diff architecture agents) and then deliver the solution!`,
@@ -52,11 +53,14 @@ export const capabilities = [
 
 export const experience = [
   {
-    company: "InspireLabs",
-    role: "AI Solutions",
+    company: "InspireLabs (GrabOn)",
+    role: "Senior Agentic AI Engineer",
     location: "",
     dates: "Present",
-    points: ["Driving AI solutions at InspireLabs."],
+    points: [
+      "Lead a team of 5 building internal AI workflows and agents.",
+      "Give each team its own workflows for day-to-day operations, with one goal: less manual work.",
+    ],
   },
   {
     company: "ProdGain",
@@ -64,12 +68,13 @@ export const experience = [
     location: "Hyderabad",
     dates: "Jun 2024 - Feb 2026",
     points: [
-      "Shipped AI agents on OpenAI, Anthropic, DeepSeek and Gemini inside full-stack MERN apps, each with its own eval framework.",
-      "Built a sales CRM pipeline that processes 30k+ calls, emails and meetings and delivers insights through chat and a dashboard (RAG, ETL, background jobs).",
-      "Deployed long-running agents that work for hours and make 500+ tool calls, with 90% accuracy in deliverables, through context engineering.",
-      "Improved LLM performance and accuracy by 70%+ with prompting, context management, RAG and fine-tuning.",
-      "Set up CI/CD, AI observability pipelines, alerting, and training and self-training loops for agent-specific use cases.",
-      "Mapped gaps in each idea to client needs and owned the build end to end, from AI engineering to full-stack delivery.",
+      "Myra, an AI market research product: built the core agent infrastructure, including a custom harness for long-running tasks.",
+      "Tried a multi-agent swarm for Myra first. It cost more and the quality was worse, so we moved to a single agent that plans, builds and verifies its own work, spawns subagents and clears its own context.",
+      "Runs reach 500+ tool calls, with 90% accuracy on an internal set of research queries across domains.",
+      "Built the tracing, logging, error handling and evals that Myra needed to run in production.",
+      "Sales OS, a sales call platform synced to the customer's CRM: built the core AI pipeline that processes call audio and extracts intelligence, across 30k+ calls, emails and meetings.",
+      "Added a live AI voice coach to Sales OS, alongside call, pipeline and rep performance analytics for sales managers.",
+      "Worked directly with service clients: gathered requirements, then designed and delivered the build.",
     ],
   },
   {
@@ -565,6 +570,36 @@ const allProjects: Project[] = [
     link: "https://github.com/JyothiKumar03/agent-receipts",
   },
   {
+    slug: "copitch",
+    name: "copitch",
+    summary:
+      "An AI co-presenter: brief it by voice or text and it researches the topic, builds a cited deck with speaker notes, then presents it while you interrupt, ask questions or request changes.",
+    highlights: ["Spoken or typed brief", "Cited research and speaker notes", "Interrupt mid-presentation", "HTML and PowerPoint export"],
+    problem:
+      "A pitch takes research, a deck and a rehearsed talk. Most slide tools stop at the deck, and it's hard to tell where their claims came from.",
+    approach:
+      "The host approves the research scope, then a worker saves verified findings with their sources. A planner builds the exact number of slides requested. Each deck is rendered in a real browser and checked for clipping, overlap and legibility, with up to three passes. During the live presentation, speaking over the agent stops its audio, pins the slide and sentence, answers from the evidence and resumes from the same point.",
+    value:
+      "One place to go from a rough idea to a researched pitch that can be presented, questioned and corrected live.",
+    snapshot:
+      "Next.js frontend and Express API on Bun with SQLite, a private Python voice adapter, OpenAI Realtime for the spoken interview, and Playwright for checking rendered slides.",
+    stack: ["TypeScript", "Next.js", "Express", "Bun", "SQLite", "Python", "OpenAI Realtime", "Playwright", "Docker"],
+    role: ["Agent and research pipeline", "Voice interaction", "Deck rendering and review", "Full-stack build"],
+    outcomes: [
+      "Research, notes and deck from one brief",
+      "Live interruption with resume from the same sentence",
+      "Slide changes stay private until the host approves them",
+      "Website walkthroughs exported to PowerPoint",
+    ],
+    buildNotes: [
+      "Echo-aware speech detection separates the host's voice from the agent's own audio.",
+      "The planner checks whether the evidence supports the requested slide count before it builds the deck.",
+      "Decks and research are saved as revisions, so the host presents exactly what they approved.",
+    ],
+    roadmap: [],
+    link: "https://github.com/JyothiKumar03/copitch",
+  },
+  {
     slug: "live-slides",
     name: "LiveSlides",
     summary:
@@ -709,7 +744,7 @@ export const education = {
 export const proof = [
   { figure: "30k+", text: "calls, emails and meetings processed by a sales CRM pipeline" },
   { figure: "500+", text: "tool calls in one agent run, with 90% accurate deliverables" },
-  { figure: "70%+", text: "better LLM accuracy from prompting, context, RAG and fine-tuning" },
+  { figure: "70%+", text: "improvement in evaluated LLM performance on client service builds" },
 ] as const;
 
 export type Post = {

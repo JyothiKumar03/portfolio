@@ -1,8 +1,16 @@
+import type { Metadata } from "next"
+
 import { SiteClosing } from "@/components/site-closing"
 import { SiteHeader } from "@/components/site-header"
 import { site } from "@/data/content"
 import { ENV } from "@/lib/env"
 import { getDriveEmbedUrl } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/resume" },
+  title: "Résumé — Jyothi Kumar Dummala, Applied AI Engineer",
+  description: "Résumé of Jyothi Kumar Dummala, an applied AI engineer in Hyderabad, India.",
+}
 
 const RESUME_DRIVE_URL = ENV.NEXT_PUBLIC_RESUME_DRIVE_URL
 const embedUrl = getDriveEmbedUrl(RESUME_DRIVE_URL)

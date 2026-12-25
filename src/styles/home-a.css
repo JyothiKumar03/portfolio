@@ -105,7 +105,9 @@
   .nav-menu { display: inline-grid; }
 }
 @media (max-width: 639px) {
-  .nav-cta { display: none; }
+  .nav-cta,
+  .nav-linkedin { display: none; }
+  .nav-actions { gap: 8px; }
 }
 
 /* ---------- hero: the split ---------- */
@@ -119,6 +121,16 @@
 .hero-title { margin-top: 16px; }
 .hero-lead { margin-top: 24px; }
 .hero-actions { margin-top: 32px; }
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.hero-links a { display: inline-block; padding: 6px 0; }
 .hero-grid { align-items: start; }
 .hero-foot { margin-top: 48px; }
 

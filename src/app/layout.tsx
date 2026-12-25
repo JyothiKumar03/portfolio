@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Hanken_Grotesk, Newsreader } from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { site } from "@/data/content"
 import "./globals.css"
 
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" })
@@ -10,9 +11,12 @@ const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"],
 const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='light';var d=document.documentElement;d.classList.toggle('dark',t==='dark');d.style.colorScheme=t;}catch(e){}})();`
 
 export const metadata: Metadata = {
-  title: "Jyothi Kumar — AI engineer for agents and Claude Code skills",
+  metadataBase: new URL(site.url),
+  title: "Jyothi Kumar Dummala — Applied AI Engineer in India",
   description:
-    "AI engineer building single-agent harnesses with skills and narrow worker agents: just-jev-it, agent-spawnkit, trace-ur-token, LiveSlides and production support, underwriting and research agents.",
+    "Applied AI engineer in Hyderabad, India. I build production AI agents, custom agent harnesses, voice AI and Claude Code skills for research, sales and operations teams.",
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
+  twitter: { card: "summary_large_image", creator: "@jyothikumar003" },
 }
 
 export default function RootLayout({
