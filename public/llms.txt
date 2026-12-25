@@ -46,7 +46,8 @@ Hyderabad | Jun 2024 - Feb 2026
 - What worked: a single-agent architecture. The agent plans, builds and verifies its own work. It can spawn subagents or call other agents we had already built.
 - Context: the agent clears its own context as it works and then picks the task back up.
 - Production: I made sure we had proper tracing, logging and error handling.
-- The result: runs of 500+ tool calls, with 90% accuracy on an internal set of queries across different domains. The test details are confidential.
+- The return: long-running agents that delivered 200+ hours' worth of output in 2-4 hours.
+- The scale: runs of 500+ tool calls, with 90% accuracy on an internal set of queries across different domains. The test details are confidential.
 - What I learned: which harness suits which problem, and how much evals help in making that decision.
 
 **Sales OS, sales call intelligence.** It syncs with a company's CRM and pulls in its sales data.
@@ -54,6 +55,8 @@ Hyderabad | Jun 2024 - Feb 2026
 - I built the core AI pipeline that processes call audio and extracts intelligence from it. The pipeline has handled 30,000+ calls, emails and meetings.
 - Sales managers get call analytics, pipeline analytics and rep performance analytics, so they can see what needs attention.
 - I integrated a live AI voice coach.
+
+**Document processing.** ETL pipelines that extracted data from 20,000+ PDFs, PPTs, audio files and CSVs.
 
 **Client services.** I worked directly with service clients: understanding what they needed, agreeing the requirements and delivering the build. On these builds we improved evaluated LLM performance by 70%+.
 

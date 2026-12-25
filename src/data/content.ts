@@ -68,13 +68,14 @@ export const experience = [
     location: "Hyderabad",
     dates: "Jun 2024 - Feb 2026",
     points: [
-      "Myra, an AI market research product: built the core agent infrastructure, including a custom harness for long-running tasks.",
-      "Tried a multi-agent swarm for Myra first. It cost more and the quality was worse, so we moved to a single agent that plans, builds and verifies its own work, spawns subagents and clears its own context.",
-      "Runs reach 500+ tool calls, with 90% accuracy on an internal set of research queries across domains.",
-      "Built the tracing, logging, error handling and evals that Myra needed to run in production.",
-      "Sales OS, a sales call platform synced to the customer's CRM: built the core AI pipeline that processes call audio and extracts intelligence, across 30k+ calls, emails and meetings.",
-      "Added a live AI voice coach to Sales OS, alongside call, pipeline and rep performance analytics for sales managers.",
-      "Worked directly with service clients: gathered requirements, then designed and delivered the build.",
+      "200+ hours of output in 2-4 hours: built the core agent infrastructure and custom harness for Myra, an AI market research product.",
+      "Lower cost and better quality: replaced a multi-agent swarm with a single agent that plans, builds and verifies its own work, spawns subagents and clears its own context.",
+      "500+ tool calls per run at 90% accuracy, on an internal set of research queries across domains.",
+      "30,000+ calls, emails and meetings processed: built the core AI pipeline for Sales OS, giving sales managers call, pipeline and rep performance analytics.",
+      "Integrated a live AI voice coach into Sales OS.",
+      "20,000+ PDFs, PPTs, audio files and CSVs processed through ETL pipelines.",
+      "70%+ improvement in evaluated LLM performance on client builds, working with clients from requirements to delivery.",
+      "Set up the tracing, logging, error handling and evals that long-running agents need in production.",
     ],
   },
   {
@@ -742,8 +743,8 @@ export const education = {
 
 // Figures from the résumé, worded once and reused as-is.
 export const proof = [
+  { figure: "200+", text: "hours of research output from agent runs of 2-4 hours" },
   { figure: "30k+", text: "calls, emails and meetings processed by a sales CRM pipeline" },
-  { figure: "500+", text: "tool calls in one agent run, with 90% accurate deliverables" },
   { figure: "70%+", text: "improvement in evaluated LLM performance on client service builds" },
 ] as const;
 
