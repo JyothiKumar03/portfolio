@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 import { JsonLd } from "@/components/json-ld"
-import { BuildSection } from "@/components/sections/build-section"
+import { AboutSection } from "@/components/sections/about-section"
 import { ExperienceSection } from "@/components/sections/experience-section"
 import { HeroSection } from "@/components/sections/hero-section"
 import { WorkSection } from "@/components/sections/work-section"
@@ -31,16 +31,6 @@ const personLd = {
   },
 }
 
-/* Plan (taste-skill, service):
-   kind: service — an AI engineer who is hired; main action "Email me"
-   deal: palette moss-sand · type newsreader · hero split · nav split · close type ·
-         footer dark · rhythm space · buttons block · mark arc · radius soft
-   #top        hero split: h1 + lead + 2 actions | portrait photo with one float card    1 screen
-   #build      services-list: what I build (4 rows) | the one still diagram (harness)     1 screen
-   #work       selected work: 6 project cards, 3 x 2, flat-colour covers                  2 screens
-   #experience calm: roles as rows | tools I use as real icons                            1 screen
-   #writing    calm: essays as rows                                                       1 screen
-   #contact    footer.closing on the leaf-green band: close-type + footer-dark directory  1 screen */
 export default function Home() {
   return (
     <>
@@ -48,8 +38,8 @@ export default function Home() {
       <SiteHeader />
       <main>
         <HeroSection />
-        <BuildSection />
         <WorkSection />
+        <AboutSection />
         <ExperienceSection />
         <WritingSection />
       </main>

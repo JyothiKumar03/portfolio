@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
-import { Hanken_Grotesk, Newsreader } from "next/font/google"
+import { Chivo } from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/data/content"
 import "./globals.css"
 
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" })
-const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-newsreader", display: "swap" })
+const chivo = Chivo({ subsets: ["latin"], variable: "--font-chivo", display: "swap" })
 
 const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='light';var d=document.documentElement;d.classList.toggle('dark',t==='dark');d.style.colorScheme=t;}catch(e){}})();`
 
@@ -27,15 +26,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-type="service"
-      className={`${hanken.variable} ${newsreader.variable}`}
+      data-type="software"
+      className={chivo.variable}
       style={{ colorScheme: "light" }}
       suppressHydrationWarning
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="page-type" content="service" />
-        <meta name="site-kind" content="other" />
+        <meta name="page-type" content="software" />
+        <meta name="site-kind" content="software" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>

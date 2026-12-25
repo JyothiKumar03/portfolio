@@ -15,17 +15,17 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#ddd6c6",
-          color: "#2a2a26",
+          background: "#151515",
+          color: "#f7f7f5",
         }}
       >
         <div style={{ fontSize: 34 }}>Jyothi Kumar Dummala</div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 88, lineHeight: 1.1, letterSpacing: -2 }}>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 80, lineHeight: 1.1, letterSpacing: -2 }}>
           <span>I build AI agents</span>
-          <span style={{ color: "#4f6238" }}>that do the work.</span>
+          <span>that finish the job.</span>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, color: "#59574e" }}>
-          <span>Applied AI engineer · Hyderabad, India</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, color: "#b5b5b0" }}>
+          <span>Applied AI engineer, Hyderabad, India</span>
           <span>jk-ai.in</span>
         </div>
       </div>

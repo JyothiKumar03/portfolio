@@ -4,14 +4,14 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { Github, Linkedin, Menu, X } from "lucide-react"
 
-import { Mark } from "@/components/mark"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { site } from "@/data/content"
 
 const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/#writing", label: "Writing" },
+  { href: "/#work", label: "Projects" },
+  { href: "/#about", label: "About" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#writing", label: "Writing" },
   { href: "/resume", label: "Résumé" },
 ]
 
@@ -52,6 +52,10 @@ export function SiteHeader() {
     <>
       <header className="nav-bar">
         <div className="wrap nav-inner">
+          <Link href="/" className="nav-brand">
+            Jyothi Kumar
+          </Link>
+
           <nav aria-label="Primary" className="nav-links">
             {links.map((link) => (
               <Link key={link.href} href={link.href} className="nav-link">
@@ -59,11 +63,6 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-
-          <Link href="/" className="nav-brand" aria-label="Jyothi Kumar, home">
-            <Mark size={22} />
-            <span>Jyothi Kumar</span>
-          </Link>
 
           <div className="nav-actions">
             <a

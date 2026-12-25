@@ -68,13 +68,11 @@ export const experience = [
     location: "Hyderabad",
     dates: "Jun 2024 - Feb 2026",
     points: [
-      "200+ hours of output in 2-4 hours: built the core agent infrastructure and custom harness for Myra, an AI market research product.",
-      "Lower cost and better quality: replaced a multi-agent swarm with a single agent that plans, builds and verifies its own work, spawns subagents and clears its own context.",
-      "500+ tool calls per run at 90% accuracy, on an internal set of research queries across domains.",
-      "30,000+ calls, emails and meetings processed: built the core AI pipeline for Sales OS, giving sales managers call, pipeline and rep performance analytics.",
-      "Integrated a live AI voice coach into Sales OS.",
-      "20,000+ PDFs, PPTs, audio files and CSVs processed through ETL pipelines.",
-      "70%+ improvement in evaluated LLM performance on client builds, working with clients from requirements to delivery.",
+      "Built the agent infrastructure and custom harness for a market research product. A run takes 2-4 hours and returns 200+ hours of work.",
+      "Replaced a multi-agent swarm with one agent that plans, builds and checks its own work. It costs less, the answers are better, and it reached 90% accuracy across 500+ tool calls on an internal query set.",
+      "Built the pipeline that has processed 30,000+ sales calls, emails and meetings, so managers can see how calls, deals and reps are doing. Added a live AI voice coach.",
+      "Improved evaluated LLM performance by 70%+ on client builds, working with those clients from requirements to delivery.",
+      "Ran 20,000+ PDFs, decks, audio files and CSVs through ETL pipelines.",
       "Set up the tracing, logging, error handling and evals that long-running agents need in production.",
     ],
   },
@@ -134,7 +132,7 @@ export type Project = {
 const allProjects: Project[] = [
   {
     slug: "aarogya-medical-support",
-    name: "Aarogya — Medical Customer Support",
+    name: "Aarogya Medical Support",
     summary:
       "AI chatbot for a health insurance company with a custom knowledge-base, end-to-end ticket handling with real-time email notifications, and web-search grounded to admin-curated domains.",
     highlights: [
@@ -144,7 +142,7 @@ const allProjects: Project[] = [
       "Self-improving KB from resolved tickets",
     ],
     problem:
-      "Health insurance support teams drown in repetitive queries — agents waste time on FAQs while complex issues get delayed and customers never hear back reliably.",
+      "Health insurance support teams drown in repetitive queries. Agents waste time on FAQs while complex issues get delayed and customers never hear back reliably.",
     approach:
       "Built an AI agent (Claude Haiku 4.5) with a single `smart_search` tool that first hits a pgvector knowledge-base (with an LLM judge to verify ≥60% relevance), falls back to Tavily web search scoped to admin-approved domains, and escalates to a ticket flow that sends confirmation + resolution emails via Resend. Resolved tickets feed back into the KB.",
     value:
@@ -179,7 +177,7 @@ const allProjects: Project[] = [
     buildNotes: [
       "One-tool design (`smart_search` only) keeps agent behavior predictable and testable.",
       "pgvector semantic search → LLM judge (≥60% confidence threshold) before returning KB answers.",
-      "Admin-curated domain list auto-binds to Tavily at request time — no redeployment needed.",
+      "Admin-curated domain list auto-binds to Tavily at request time, with no redeployment needed.",
       "Resend handles ticket confirmation email immediately on creation, resolution email on close.",
       "Resolved ticket summaries are admin-reviewed before being added to the KB to prevent drift.",
     ],
@@ -202,11 +200,11 @@ const allProjects: Project[] = [
       "FastAPI + Streamlit + PostgreSQL",
     ],
     problem:
-      "Manual peer review is slow, inconsistent, and doesn't scale — reviewers apply different rubrics, miss key dimensions, and create bottlenecks.",
+      "Manual peer review is slow, inconsistent, and doesn't scale. Reviewers apply different rubrics, miss key dimensions, and create bottlenecks.",
     approach:
       "Built a multi-agent pipeline with two sequential waves: Wave 1 runs Grammar, Novelty (with live Google Search), and Fact-Check agents concurrently; Wave 2 runs Consistency and Authenticity agents in parallel; a final Evaluator agent applies weighted scoring to produce a PASS/FAIL verdict.",
     value:
-      "Structured, explainable peer-review reports in seconds — traceable per-dimension scores with rationale, not just a verdict.",
+      "Structured, explainable peer-review reports in seconds, with traceable per-dimension scores with rationale, not just a verdict.",
     snapshot:
       "Accepts an arXiv URL, retrieves paper metadata, extracts PDF content page-by-page, deploys six specialized AI agents across two waves, and outputs a scored review report with verdict.",
     stack: ["Python", "FastAPI", "PostgreSQL (NeonDB)", "Streamlit", "OpenRouter", "Gemini", "pymupdf4llm"],
@@ -218,8 +216,8 @@ const allProjects: Project[] = [
       "Traceable scoring rationale per dimension",
     ],
     buildNotes: [
-      "Wave 1 agents run concurrently — Grammar, Novelty (Gemini + Google Search), Fact-Check.",
-      "Wave 2 agents run after Wave 1 completes — Consistency and Authenticity in parallel.",
+      "Wave 1 agents run concurrently: Grammar, Novelty (Gemini + Google Search), Fact-Check.",
+      "Wave 2 agents run after Wave 1 completes: Consistency and Authenticity in parallel.",
       "Final Evaluator agent applies weighted scoring: Consistency 30%, Authenticity 25%, Novelty 20%, Fact-Check 15%, Grammar 10%.",
       "pymupdf4llm for page-level PDF extraction with structured metadata.",
       "NeonDB (PostgreSQL) for storing paper metadata and evaluation results.",
@@ -235,7 +233,7 @@ const allProjects: Project[] = [
     slug: "dev-debugger",
     name: "Dev Debugger",
     summary:
-      "Full-stack RAG-powered developer tool that ingests codebases, runs vector search, and answers debugging queries with AI — built on MERN with a dockerized backend.",
+      "Full-stack RAG-powered developer tool that ingests codebases, runs vector search, and answers debugging queries with AI. Built on MERN with a dockerized backend.",
     highlights: [
       "RAG endpoint with vector search",
       "Codebase ingestion pipeline",
@@ -243,11 +241,11 @@ const allProjects: Project[] = [
       "Next.js + TypeScript frontend",
     ],
     problem:
-      "Debugging across large codebases is slow — devs context-switch between docs, search, and code without a unified interface that understands the project.",
+      "Debugging across large codebases is slow. Devs context-switch between docs, search, and code without a unified interface that understands the project.",
     approach:
       "Built a full MERN stack tool with an ingestion pipeline (POST /ingest) that indexes codebases into a vector store, a search layer (GET /search) with filters by username, project, and producer, and a RAG endpoint (POST /ai) that runs tool-call to vector search and returns an AI-generated answer.",
     value:
-      "A project-aware debugging assistant that answers questions grounded in the actual codebase — not generic docs.",
+      "A project-aware debugging assistant that answers questions grounded in the actual codebase, not generic docs.",
     snapshot:
       "Ingest a codebase once, then query it: vector search returns relevant chunks, the RAG endpoint grounds the AI response in real code context.",
     stack: ["Next.js", "TypeScript", "Node.js", "Express", "Docker", "Vector Search", "RAG", "Tailwind CSS"],
@@ -260,9 +258,9 @@ const allProjects: Project[] = [
     ],
     buildNotes: [
       "POST /ingest accepts a JSON file or directory and indexes it into the vector store.",
-      "GET /search supports filters: query, username, projectName, producer — returns ranked chunks.",
+      "GET /search supports filters: query, username, projectName, producer and returns ranked chunks.",
       "POST /ai runs a tool-call to vector search, then generates a grounded AI response.",
-      "Docker Compose setup for backend — npm run dev for local dev across frontend and backend.",
+      "Docker Compose setup for backend. Npm run dev for local dev across frontend and backend.",
       "shadcn-style component system on the frontend for clean DX.",
     ],
     roadmap: [
@@ -449,24 +447,24 @@ const allProjects: Project[] = [
   },
   {
     slug: "speech-ai-agent",
-    name: "Voice Tutor — Spanish",
+    name: "Spanish Voice Tutor",
     summary:
-      "Voice-first AI agent for learning Spanish through natural conversation — real-time STT, LLM orchestration, TTS, 5 teaching modes, and persistent sessions.",
+      "Voice-first AI agent for learning Spanish through natural conversation: real-time STT, LLM orchestration, TTS, 5 teaching modes, and persistent sessions.",
     highlights: [
-      "Voice-first — no typing, just talk",
+      "Voice-first, no typing, just talk",
       "5 modes: lesson, quiz, roleplay, chat, doubt resolution",
       "Real-time STT → LLM → TTS pipeline",
       "Admin CRUD UI for lessons and quizzes",
       "Per-turn observability (STT, LLM, TTS, e2e latency)",
     ],
     problem:
-      "Language apps rely on tapping buttons and filling blanks — learners never actually speak, so they can't build real conversation skills.",
+      "Language apps rely on tapping buttons and filling blanks. Learners never actually speak, so they can't build real conversation skills.",
     approach:
       "Built a voice-first agent with Deepgram STT → GPT-4o tool dispatch → Cartesia TTS, running over LiveKit WebRTC. The agent switches between 5 modes (casual chat, structured lessons, quizzes, roleplay conversation, doubt resolution), semantically grades answers via LLM, persists sessions to Neon Postgres, and logs per-turn latency metrics.",
     value:
-      "Learners practice real spoken conversation, not screen-tapping. Every turn feels like talking to a real tutor — and the system gets smarter about each learner's progress.",
+      "Learners practice real spoken conversation, not screen-tapping. Every turn feels like talking to a real tutor, and the system gets smarter about each learner's progress.",
     snapshot:
-      "User speaks → Deepgram STT → GPT-4o picks a tool (lesson, quiz, roleplay, etc.) → Cartesia TTS talks back — all over LiveKit WebRTC with barge-in support, persistent sessions, and an admin UI for CRUD on lessons, quizzes, and questions.",
+      "User speaks → Deepgram STT → GPT-4o picks a tool (lesson, quiz, roleplay, etc.) → Cartesia TTS talks back. All over LiveKit WebRTC with barge-in support, persistent sessions, and an admin UI for CRUD on lessons, quizzes, and questions.",
     stack: [
       "Python (FastAPI)",
       "Next.js + TypeScript",
@@ -491,9 +489,9 @@ const allProjects: Project[] = [
       "Per-turn latency metrics (STT, LLM TTFT, TTS TTFB, e2e)",
     ],
     buildNotes: [
-      "Deepgram nova-3 for STT, Cartesia aura-2 for TTS — both chosen for speed.",
+      "Deepgram nova-3 for STT, Cartesia aura-2 for TTS, both chosen for speed.",
       "GPT-4o orchestrates 9 tools: start lesson/quiz, submit answer, track mistakes, score progress, etc.",
-      "Answers semantically graded via LLM — not keyword-matched.",
+      "Answers semantically graded via LLM, not keyword-matched.",
       "Session summaries feed personalization; pick up where you left off.",
       "Barge-in cuts off TTS and agent listens again immediately.",
       "Every turn logs STT text, LLM TTFT, TTS TTFB, and e2e latency with P50/P95 at session end.",
@@ -517,7 +515,7 @@ const allProjects: Project[] = [
       "Real vs simulated validation, always labelled",
     ],
     problem:
-      "Most agent codebases call a frontier LLM for jobs that are really classification — route this ticket, is this phishing, how severe is this — then re-parse free text back into an enum. That is slow, expensive, and fails on malformed output.",
+      "Most agent codebases call a frontier LLM for jobs that are really classification: route this ticket, is this phishing, how severe is this. Then they re-parse free text back into an enum. That is slow, expensive, and fails on malformed output.",
     approach:
       "The skill greps for LLM call sites and the if/switch branches that consume them, scores each one against a fit test (decides vs creates, closed answer space, one focused judgment, fits in state), writes before/after migrations to Jev's noul / choice / score primitives, stops for approval, applies only the approved edits, then validates with a case file against the real API or a clearly labelled simulated run.",
     value:
@@ -633,7 +631,7 @@ const allProjects: Project[] = [
     slug: "agent-bridge",
     name: "agent-spawnkit",
     summary:
-      "An MCP server that lets a premium coding agent hand routine work to cheaper agents on other providers — stateful sessions, parallel workers, optional git worktrees.",
+      "An MCP server that lets a premium coding agent hand routine work to cheaper agents on other providers: stateful sessions, parallel workers, optional git worktrees.",
     highlights: ["Works in any MCP client", "Stateful worker sessions", "Parallel workers in worktrees", "One-line install"],
     problem:
       "Paying top-tier rates for boilerplate, renames and 'read these 20 files' burns the orchestrator's tokens and fills its context with noise.",
@@ -667,7 +665,7 @@ const allProjects: Project[] = [
     problem:
       "Single-call AI feedback is vague and drifts toward whatever score the model already wants to give.",
     approach:
-      "Two calls. A planner designs the rubric for the artifact type — dimensions, weights and guardrails against over- and under-scoring — without seeing the artifact. A scorer then applies that fixed rubric and returns structured scores with evidence. A consistency check flags a reported score that disagrees with the weighted average.",
+      "Two calls. A planner designs the rubric for the artifact type (dimensions, weights and guardrails against over- and under-scoring) without seeing the artifact. A scorer then applies that fixed rubric and returns structured scores with evidence. A consistency check flags a reported score that disagrees with the weighted average.",
     value: "Feedback a learner can act on in the next revision, and a scorer that can't quietly move the goalposts.",
     snapshot: "Pick an artifact type, paste it, add context, and get an overall 1–5 score with confidence, per-dimension gaps and one precise next step.",
     stack: ["Bun", "Express + TypeScript", "Next.js 14", "Vercel AI SDK", "gpt-4.1-mini", "Neon Postgres"],
@@ -681,12 +679,12 @@ const allProjects: Project[] = [
     slug: "merchant-underwriting-agent",
     name: "Merchant Underwriting Agent",
     summary:
-      "Scores merchants on their own platform data, computes credit and insurance offers, and sends them over WhatsApp — the model writes the explanation, never the number.",
+      "Scores merchants on their own platform data, computes credit and insurance offers, and sends them over WhatsApp. The model writes the explanation, never the number.",
     highlights: ["Deterministic 5-part score", "Credit + insurance offers", "WhatsApp ACCEPT / REJECT flow", "Template fallback if the model fails"],
     problem:
       "Which merchants deserve a credit line or an insurance product, and how do you tell them without sounding like a bank rejection letter?",
     approach:
-      "Hard gates first (tenure ≥ 6 months, avg GMV ≥ Rs.50,000, refunds < 10%). Then five weighted sub-scores — GMV growth 25%, stability 20%, loyalty 20%, quality 20%, engagement 15% — map to a tier and an offer. One model call writes a merchant-friendly WhatsApp message and an analyst note, schema-checked with Zod. Twilio delivers it; a webhook handles the reply and issues a NACH mandate reference.",
+      "Hard gates first (tenure ≥ 6 months, avg GMV ≥ Rs.50,000, refunds < 10%). Then five weighted sub-scores (GMV growth 25%, stability 20%, loyalty 20%, quality 20%, engagement 15%) map to a tier and an offer. One model call writes a merchant-friendly WhatsApp message and an analyst note, schema-checked with Zod. Twilio delivers it; a webhook handles the reply and issues a NACH mandate reference.",
     value: "Every decision is reproducible from the numbers, and the offer still goes out with a templated rationale if both model providers are down.",
     snapshot: "Merchant cards move one way: not underwritten → underwritten → offer sent → mandate active. The UI only shows the next valid action.",
     stack: ["Bun", "TypeScript", "PostgreSQL (Neon)", "Twilio WhatsApp", "OpenAI + Anthropic fallback", "Zod"],
@@ -710,29 +708,6 @@ export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
-export const skills = [
-  {
-    category: "AI",
-    items: ["LLMs", "OpenAI", "Anthropic", "Context engineering", "Prompt engineering", "Fine-tuning", "Agents", "RAG", "LangChain", "Vercel AI SDK", "LiveKit"],
-  },
-  {
-    category: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "Java", "C/C++", "SQL", "HTML", "CSS", "Data structures and algorithms"],
-  },
-  {
-    category: "Web",
-    items: ["Node.js", "React.js", "Express.js", "Next.js", "FastAPI"],
-  },
-  {
-    category: "Databases",
-    items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "DBMS"],
-  },
-  {
-    category: "Cloud and DevOps",
-    items: ["AWS", "Bedrock", "GCP", "Microsoft Azure", "Docker", "Kubernetes", "Jenkins", "Git", "GitHub"],
-  },
-] as const;
-
 export const education = {
   school: "Keshav Memorial Institute of Technology (KMIT)",
   place: "Hyderabad, India",
@@ -742,12 +717,6 @@ export const education = {
 } as const;
 
 // Figures from the résumé, worded once and reused as-is.
-export const proof = [
-  { figure: "200+", text: "hours of research output from agent runs of 2-4 hours" },
-  { figure: "30k+", text: "calls, emails and meetings processed by a sales CRM pipeline" },
-  { figure: "70%+", text: "improvement in evaluated LLM performance on client service builds" },
-] as const;
-
 export type Post = {
   slug: string;
   title: string;
@@ -763,7 +732,7 @@ export const posts: Post[] = [
     slug: "just-jev-it",
     title: "Just Jev it: moving agent decisions off the LLM",
     summary:
-      "Why I built a Claude Code skill that finds the LLM calls in your agent that only make a decision, and moves them to Jev's typed answers — with an approval gate and honest validation.",
+      "Why I built a Claude Code skill that finds the LLM calls in your agent that only make a decision, and moves them to Jev's typed answers, with an approval gate and honest validation.",
     publishedAt: "November 6, 2026",
     readTime: "6 min read",
     status: "Published",
@@ -784,7 +753,7 @@ This is the part that gets oversold. Jev can't return a value outside the schema
 So two things don't go away after a migration:
 
 - **The confidence check stays.** High confidence means "concentrated distribution", not "right". You still threshold on it and route the uncertain middle to a human or a fallback model.
-- **An abstain path has to exist in the schema.** Jev can't abstain on a forced choice. If the options are \`billing\`, \`shipping\`, \`refund\`, a ticket about a data breach will land in one of them. Every \`choice\` question gets a \`needs_review\` option, always — even when the old code had a safe default you're tempted to delete.
+- **An abstain path has to exist in the schema.** Jev can't abstain on a forced choice. If the options are \`billing\`, \`shipping\`, \`refund\`, a ticket about a data breach will land in one of them. Every \`choice\` question gets a \`needs_review\` option, always, even when the old code had a safe default you're tempted to delete.
 
 ## Why an audit skill and not a build skill
 
@@ -801,7 +770,7 @@ A call site is a candidate only when **all** of these hold:
 3. It's one focused judgment, not five tangled together.
 4. Everything needed to decide fits in the state you send.
 5. An expert could judge it quickly from that same state.
-6. Software consumes the answer — it branches on it or stores it — instead of showing it to a person as prose.
+6. Software consumes the answer (it branches on it or stores it) instead of showing it to a person as prose.
 
 The strongest code signal is the defensive re-parse: \`if reply.strip().lower() not in {...}\`. That fallback branch exists only because an LLM can't guarantee the output shape. It's proof the call was always meant to return an enum.
 
@@ -812,7 +781,7 @@ There's one disguise worth calling out. Sometimes an LLM output is parsed into a
 ## Four phases, one hard stop
 
 1. **Audit.** Grep for SDK calls (\`.chat(\`, \`.invoke(\`, \`.generate(\`) and LLM imports, then for the \`if\`/\`switch\` branches near them. Read each call in its full function. Produce a table: file and line, snippet, verdict, and a one-line reason that cites the actual signal.
-2. **Plan.** For each good fit, write the before and the after using the right shape for the codebase — Python SDK, LangChain, or raw REST — with the right accessor convention (Python's SDK uses \`.choices["key"]\`, the JS SDK and raw HTTP use \`.answers.key\`; mixing them is a classic bug).
+2. **Plan.** For each good fit, write the before and the after using the right shape for the codebase (Python SDK, LangChain, or raw REST) with the right accessor convention (Python's SDK uses \`.choices["key"]\`, the JS SDK and raw HTTP use \`.answers.key\`; mixing them is a classic bug).
 3. **Stop.** Nothing is edited until the plan is approved. If only some findings are approved, only those move.
 4. **Execute and validate.** Apply exactly the approved edits, then run the migrated decisions against a case file.
 
@@ -857,7 +826,7 @@ The silent \`"medium"\` guess is gone. The confidence gate stays. The model vers
 
 ## Honest validation
 
-The validator runs each case against Jev when \`TYPESAFE_API_KEY\` is set. Without a key, it falls back to a **simulated** mode that just echoes the expected answer — useful for checking that the case file is well-formed, useless as evidence. Every result, and the run as a whole, is labelled \`real\`, \`simulated\` or \`mixed\`. The skill is told never to present a simulated run as measured behaviour.
+The validator runs each case against Jev when \`TYPESAFE_API_KEY\` is set. Without a key, it falls back to a **simulated** mode that just echoes the expected answer. That is useful for checking that the case file is well-formed and useless as evidence. Every result, and the run as a whole, is labelled \`real\`, \`simulated\` or \`mixed\`. The skill is told never to present a simulated run as measured behaviour.
 
 I'd rather ship a tool that says "this wasn't tested against the real API" than one that quietly implies it was.
 
@@ -886,7 +855,7 @@ Then point Claude Code at a repo and say "just jev it". You'll get a findings ta
     slug: "one-agent-skills-niche-agents",
     title: "One agent, many skills, a few niche agents: the harness I'd bet on",
     summary:
-      "Why a single orchestrating agent with on-demand skills, narrow worker agents and typed decision calls beats both the giant prompt and the agent swarm — and why it keeps working as models improve.",
+      "Why a single orchestrating agent with on-demand skills, narrow worker agents and typed decision calls beats both the giant prompt and the agent swarm, and why it keeps working as models improve.",
     publishedAt: "November 6, 2026",
     readTime: "6 min read",
     status: "Published",
@@ -923,7 +892,7 @@ This is the part people underrate. A skill is progressive disclosure for instruc
 
 So you can keep adding capability without making the base prompt worse. The giant-prompt agent can't do that: every rule you add competes with every other rule, all the time.
 
-I've seen this from both sides. I wrote **just-jev-it** as a skill: a four-phase audit with a hard approval gate, three reference files and a validator. It sits dormant until someone says "where could I use Jev here". Then the agent follows it step by step. And this portfolio was redesigned by an agent following someone else's design skill — the rules travelled as text, and the agent picked them up on demand.
+I've seen this from both sides. I wrote **just-jev-it** as a skill: a four-phase audit with a hard approval gate, three reference files and a validator. It sits dormant until someone says "where could I use Jev here". Then the agent follows it step by step. And this portfolio was redesigned by an agent following someone else's design skill. The rules travelled as text, and the agent picked them up on demand.
 
 ### 3. Workers keep the orchestrator's context clean
 
@@ -935,7 +904,7 @@ A niche agent does the reading in its own context and hands back a paragraph. Th
 
 In a single-agent setup, the expensive model does everything, including the renames. In a swarm, you often pay frontier prices several times over for the same task.
 
-In this harness, you route by job. Reasoning and judgment about the user's goal stay on the best model. Boilerplate goes to a cheaper worker. Narrow typed decisions — route this, flag that, score this from 1 to 5 — go to a decision model. Published results for Jev, for example, show LLM-as-judge checks at around $160 per million against $33,000 for a frontier judge, with 91.5% agreement. You don't get that by making the orchestrator smarter. You get it by not asking the orchestrator.
+In this harness, you route by job. Reasoning and judgment about the user's goal stay on the best model. Boilerplate goes to a cheaper worker. Narrow typed decisions (route this, flag that, score this from 1 to 5) go to a decision model. Published results for Jev, for example, show LLM-as-judge checks at around $160 per million against $33,000 for a frontier judge, with 91.5% agreement. You don't get that by making the orchestrator smarter. You get it by not asking the orchestrator.
 
 ### 5. Every part can be tested and reviewed on its own
 
@@ -957,7 +926,7 @@ The rule I use when adding something new:
 | Lots of reading or trial and error, where only the conclusion matters | A **niche agent** |
 | Routine edits that don't need the best model | A **niche agent** on a cheaper engine |
 | A yes/no, a pick-one, or a score, consumed by software | A **decision model** (Jev) |
-| Arithmetic, dates, counts, fixed business rules | **Plain code** — never a model |
+| Arithmetic, dates, counts, fixed business rules | **Plain code**, never a model |
 | Understanding what the user wants and making the final call | The **orchestrator**, always |
 
 That last row is the whole design. Everything else exists to keep the orchestrator's attention on it.
@@ -965,7 +934,7 @@ That last row is the whole design. Everything else exists to keep the orchestrat
 ## Where it breaks, honestly
 
 - **Skill descriptions are the trigger.** A vague description means the skill never loads, or loads at the wrong time. Writing a good one-line description is real work.
-- **Summaries lose detail.** A worker's paragraph can drop the one fact that mattered. Ask workers for evidence — file paths, line numbers — not just conclusions.
+- **Summaries lose detail.** A worker's paragraph can drop the one fact that mattered. Ask workers for evidence (file paths, line numbers) not just conclusions.
 - **Workers can't interrupt.** In spawnkit, a long async task can't wake the orchestrator when it finishes; MCP has no way to push a new turn. You get a desktop notification and ask for the result.
 - **You need to see what happened.** Once work is spread across a main agent and workers, you need traces. That's why I built **trace-ur-token**, a local tool that reads Claude Code, Codex and OpenCode transcripts and shows token burn by model, tool and skill calls, and likely instruction misses.
 
@@ -1230,7 +1199,7 @@ export const tiers = [
   {
     title: "Provider + orchestration",
     description:
-      "Route across OpenAI, Anthropic, Gemini, and DeepSeek with unified interfaces, automatic retries, and graceful fallbacks — no glue code, no provider lock-in.",
+      "Route across OpenAI, Anthropic, Gemini, and DeepSeek with unified interfaces, automatic retries, and graceful fallbacks and no glue code or provider lock-in.",
   },
   {
     title: "Prompting + context engineering",
@@ -1240,7 +1209,7 @@ export const tiers = [
   {
     title: "RAG + tool use",
     description:
-      "Precision retrieval with intent-aware queries, metadata filtering, and source-grounded output — tools with typed contracts and bounded retries so failures stay explicit.",
+      "Precision retrieval with intent-aware queries, metadata filtering, and source-grounded output: tools with typed contracts and bounded retries so failures stay explicit.",
   },
   {
     title: "Fine-tuning + adaptation",
@@ -1250,6 +1219,6 @@ export const tiers = [
   {
     title: "Agentic systems + evaluation",
     description:
-      "Long-running agents with structured plans, 500+ tool call budgets, and eval frameworks that measure real outcomes — not just whether the output looks good.",
+      "Long-running agents with structured plans, 500+ tool call budgets, and eval frameworks that measure real outcomes, not just whether the output looks good.",
   },
 ] as const;
