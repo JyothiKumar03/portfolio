@@ -1,0 +1,6 @@
+/* motion: one arrival, the photo is uncovered. Everything else only answers the pointer. */
+@keyframes uncover { from { clip-path: inset(0 0 100% 0 round var(--r-md)); } to { clip-path: inset(0 round var(--r-md)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation: uncover 900ms var(--ease) backwards; }
+}
