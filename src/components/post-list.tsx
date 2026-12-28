@@ -1,21 +1,12 @@
-import Link from "next/link"
-
 import type { Post } from "@/data/content"
 
-export function PostList({ posts }: { posts: Post[] }) {
-  return (
-    <ul className="plain">
-      {posts.map((post) => (
-        <li key={post.slug}>
-          <Link href={`/blog/${post.slug}`} className="plain-row">
-            <h3 className="h3">{post.title}</h3>
-            <div>
-              <p>{post.summary}</p>
-              <p className="t-small">{post.publishedAt}, {post.readTime}</p>
-            </div>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  )
-}
+import { Row } from "./ui/row"
+import { Rows } from "./ui/rows"
+
+export const PostList = ({ posts, heading }: { posts: Post[]; heading?: "h2" | "h3" }) => (
+  <Rows>
+    {posts.map((post) => (
+      <Row key={post.slug} href={`/blog/${post.slug}`} title={post.title} meta={`${post.publishedAt}, ${post.readTime}`} as={heading}><p className="text-pretty">{post.summary}</p></Row>
+    ))}
+  </Rows>
+)

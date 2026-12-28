@@ -8,11 +8,11 @@ type ProjectPageProps = {
   params: Promise<{ slug: string }>
 }
 
-export function generateStaticParams() {
+export const generateStaticParams = () => {
   return projectSlugs.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+export const generateMetadata = async ({ params }: ProjectPageProps): Promise<Metadata> => {
   const { slug } = await params
   const project = getProjectBySlug(slug)
 
@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   }
 
   return {
-    title: `${project.name} — Jyothi Kumar`,
+    title: `${project.name}, Jyothi Kumar`,
     description: project.summary,
     alternates: { canonical: `/projects/${slug}` },
   }
 }
 
-export default async function ProjectPage({ params }: ProjectPageProps) {
+const ProjectPage = async ({ params }: ProjectPageProps) => {
   const { slug } = await params
   const project = getProjectBySlug(slug)
 
@@ -37,3 +37,5 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return <ProjectDetail project={project} />
 }
+
+export default ProjectPage

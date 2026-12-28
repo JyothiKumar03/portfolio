@@ -1,127 +1,51 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
+import { useCallback, useRef, useState } from "react"
 import { Github, Linkedin, Menu, X } from "lucide-react"
 
-import { ThemeToggle } from "@/components/theme-toggle"
 import { site } from "@/data/content"
+import { isCurrent, MAILTO, NAV_LINKS } from "@/data/nav"
+import { useScrolled } from "@/lib/use-scrolled"
+import { cn } from "@/lib/utils"
 
-const links = [
-  { href: "/#work", label: "Projects" },
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#writing", label: "Writing" },
-  { href: "/resume", label: "Résumé" },
-]
+import { MobileMenu } from "./mobile-menu"
+import { buttonStyle } from "./ui/button"
+import { ICON_BUTTON } from "./ui/icon-button"
+import { SmartLink } from "./ui/smart-link"
+import { Wrap } from "./ui/wrap"
 
-const mailto = "mailto:" + site.email
-
-export function SiteHeader() {
+export const SiteHeader = () => {
   const [open, setOpen] = useState(false)
-
-  // While the mobile sheet is open: lock body scroll, close on Escape, and
-  // close again if the viewport grows into the desktop layout.
-  useEffect(() => {
-    if (!open) return
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false)
-    }
-    const desktop = window.matchMedia("(min-width: 1024px)")
-    const onDesktop = () => {
-      if (desktop.matches) setOpen(false)
-    }
-
-    window.addEventListener("keydown", onKey)
-    desktop.addEventListener("change", onDesktop)
-
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener("keydown", onKey)
-      desktop.removeEventListener("change", onDesktop)
-    }
-  }, [open])
-
-  const close = () => setOpen(false)
+  const scrolled = useScrolled()
+  const path = usePathname()
+  const overSky = path === "/" && !scrolled && !open
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const close = useCallback(() => {
+    setOpen(false)
+    menuButton.current?.focus()
+  }, [])
 
   return (
-    <>
-      <header className="nav-bar">
-        <div className="wrap nav-inner">
-          <Link href="/" className="nav-brand">
-            Jyothi Kumar
-          </Link>
-
-          <nav aria-label="Primary" className="nav-links">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} className="nav-link">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="nav-actions">
-            <a
-              href={site.social.github}
-              className="nav-icon-btn"
-              target="_blank"
-              rel="me noreferrer"
-              aria-label="GitHub profile"
-            >
-              <Github size={18} aria-hidden="true" />
-            </a>
-            <a
-              href={site.social.linkedin}
-              className="nav-icon-btn nav-linkedin"
-              target="_blank"
-              rel="me noreferrer"
-              aria-label="LinkedIn profile"
-            >
-              <Linkedin size={18} aria-hidden="true" />
-            </a>
-            <ThemeToggle />
-            <a href={mailto} className="btn btn--primary nav-cta">
-              Email me
-            </a>
-            <button
-              type="button"
-              className="nav-icon-btn nav-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="nav-sheet"
-              onClick={() => setOpen((value) => !value)}
-            >
-              {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-            </button>
-          </div>
+    <header className={cn("fixed inset-x-0 top-0 z-30 h-nav border-b transition-colors duration-300", overSky ? "border-transparent" : "border-line bg-paper")}>
+      <Wrap className="flex h-full items-center gap-10">
+        <Link href="/" className="font-display text-heading leading-none whitespace-nowrap text-ink">Jyothi Kumar</Link>
+        <nav aria-label="Primary" className="flex gap-7 max-lg:hidden">
+          {NAV_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={isCurrent(link, path) ? "page" : undefined} className="py-2 text-small font-medium text-ink decoration-marigold decoration-2 underline-offset-[7px] hover:underline aria-[current]:underline">{link.label}</Link>
+          ))}
+        </nav>
+        <div className={cn("ml-auto flex items-center gap-1 rounded-lg max-lg:-mr-3", overSky && "lg:bg-raised")}>
+          <SmartLink href={site.social.github} aria-label="GitHub profile" className={ICON_BUTTON}><Github size={19} aria-hidden="true" /></SmartLink>
+          <SmartLink href={site.social.linkedin} aria-label="LinkedIn profile" className={ICON_BUTTON}><Linkedin size={19} aria-hidden="true" /></SmartLink>
+          <a href={MAILTO} className={buttonStyle("quiet", "sm", cn("ml-2 max-lg:hidden", overSky && "hidden"))}>Email me</a>
+          <button ref={menuButton} type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)} className={cn(ICON_BUTTON, "lg:hidden")}>
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
         </div>
-
-        {open ? (
-          <div id="nav-sheet" className="nav-sheet">
-            <nav aria-label="Mobile" className="nav-sheet-links">
-              {links.map((link) => (
-                <Link key={link.href} href={link.href} className="nav-sheet-link" onClick={close}>
-                  {link.label}
-                </Link>
-              ))}
-              <a href={site.social.github} className="nav-sheet-link" target="_blank" rel="me noreferrer" onClick={close}>
-                GitHub
-              </a>
-              <a href={site.social.linkedin} className="nav-sheet-link" target="_blank" rel="me noreferrer" onClick={close}>
-                LinkedIn
-              </a>
-            </nav>
-            <a href={mailto} className="btn btn--primary nav-sheet-cta" onClick={close}>
-              Email me
-            </a>
-          </div>
-        ) : null}
-      </header>
-      <div aria-hidden="true" className="nav-space" />
-    </>
+      </Wrap>
+      {open ? <MobileMenu onClose={close} /> : null}
+    </header>
   )
 }

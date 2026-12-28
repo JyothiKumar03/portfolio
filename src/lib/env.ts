@@ -1,4 +1,4 @@
-export type TEnv = {
+type TEnv = {
   NEXT_PUBLIC_RESUME_DRIVE_URL: string
 }
 

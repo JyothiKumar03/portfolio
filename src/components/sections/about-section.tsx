@@ -1,27 +1,27 @@
-export function AboutSection() {
-  return (
-    <section id="about" className="section">
-      <div className="wrap split">
-        <h2 className="h2">About me</h2>
-        <div className="about">
-          <p className="about-vision">
-            I want AI to take the load off people: the repeated, manual work that fills a team&apos;s day.
-          </p>
-          <p>
-            I start with the work itself. I talk to the people who do it, learn how their industry runs, and settle the
-            real requirement before I choose an architecture.
-          </p>
-          <p>
-            Then I test the options. On a long-running research agent I tried a swarm of agents first. It cost more and
-            the answers were worse. I moved to a single agent that plans, builds and checks its own work, and asks a
-            human when it needs one.
-          </p>
-          <p>
-            I stay after launch for the tracing, the evals and the errors, and until the team is comfortable using what
-            we built.
-          </p>
+import Image from "next/image"
+
+import { Halves } from "@/components/ui/halves"
+import { Wrap } from "@/components/ui/wrap"
+
+const Portrait = () => (
+  <div className="relative aspect-square overflow-hidden rounded-xl">
+    <Image src="/images/profile.jpeg" alt="Jyothi Kumar Dummala" fill sizes="(max-width: 1023px) 100vw, 628px" className="object-cover" />
+  </div>
+)
+
+export const AboutSection = () => (
+  <section id="about">
+    <Wrap className="py-section">
+      <Halves left={<Portrait />} className="items-center gap-y-8">
+        <div className="lg:pl-12">
+          <h2 className="max-w-[16ch] font-display text-title text-balance text-ink">I walk the field first</h2>
+          <div className="mt-5 grid max-w-[46ch] gap-4 text-pretty">
+            <p>Before I build anything, I talk to the people who do it, learn how their industry runs, and find out what is really slowing them down.</p>
+            <p>Then I test the options, and keep the simplest one that does the job well.</p>
+            <p>And I don’t leave at launch. I stay for the tracing, the evals and the errors, until the team is comfortable using what we built.</p>
+          </div>
         </div>
-      </div>
-    </section>
-  )
-}
+      </Halves>
+    </Wrap>
+  </section>
+)

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 import { postSlugs, projectSlugs, site } from "@/data/content"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const sitemap = (): MetadataRoute.Sitemap => {
   const paths = [
     "",
     "/projects",
@@ -14,3 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return paths.map((path) => ({ url: `${site.url}${path}` }))
 }
+
+export default sitemap

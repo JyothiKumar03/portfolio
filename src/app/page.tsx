@@ -2,12 +2,10 @@ import type { Metadata } from "next"
 
 import { JsonLd } from "@/components/json-ld"
 import { AboutSection } from "@/components/sections/about-section"
-import { ExperienceSection } from "@/components/sections/experience-section"
 import { HeroSection } from "@/components/sections/hero-section"
 import { WorkSection } from "@/components/sections/work-section"
 import { WritingSection } from "@/components/sections/writing-section"
-import { SiteClosing } from "@/components/site-closing"
-import { SiteHeader } from "@/components/site-header"
+import { PageShell } from "@/components/ui/page-shell"
 import { education, site } from "@/data/content"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
@@ -31,19 +29,14 @@ const personLd = {
   },
 }
 
-export default function Home() {
-  return (
-    <>
-      <JsonLd data={personLd} />
-      <SiteHeader />
-      <main>
-        <HeroSection />
-        <WorkSection />
-        <AboutSection />
-        <ExperienceSection />
-        <WritingSection />
-      </main>
-      <SiteClosing />
-    </>
-  )
-}
+const Home = () => (
+  <PageShell>
+    <JsonLd data={personLd} />
+    <HeroSection />
+    <WorkSection />
+    <AboutSection />
+    <WritingSection />
+  </PageShell>
+)
+
+export default Home

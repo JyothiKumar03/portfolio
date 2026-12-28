@@ -1,58 +1,34 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
-import { ProjectIndex } from "@/components/project-index"
-import { SiteClosing } from "@/components/site-closing"
-import { SiteHeader } from "@/components/site-header"
-import { getProjectBySlug, projects, type Project } from "@/data/content"
-import { featuredSlugs, getProjectCard } from "@/data/project-cards"
+import { ProjectIndex, ProjectRows } from "@/components/project-index"
+import { PageHead } from "@/components/ui/page-head"
+import { PageShell } from "@/components/ui/page-shell"
+import { Scene } from "@/components/ui/scene"
+import { Section } from "@/components/ui/section"
+import { Wrap } from "@/components/ui/wrap"
+import { projectSlugs } from "@/data/content"
+import { featuredSlugs } from "@/data/project-cards"
+import { PROJECT_COUNT, projectItems } from "@/data/project-items"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
-  title: "Projects — Jyothi Kumar",
+  title: "Projects, Jyothi Kumar",
   description: "Claude Code skills, agents, developer tools and earlier full-stack work by Jyothi Kumar.",
 }
 
-export default function ProjectsPage() {
-  const featured = featuredSlugs.map(getProjectBySlug).filter((project): project is Project => Boolean(project))
-  const earlier = projects.filter((project) => !featured.includes(project))
+const featured = projectItems(featuredSlugs)
+const earlier = projectItems(projectSlugs.filter((slug) => !featured.some((item) => item.slug === slug)))
 
-  return (
-    <>
-      <SiteHeader />
-      <main>
-        <section className="page-head">
-          <div className="wrap">
-            <h1 className="h1">Everything I&apos;ve built</h1>
-            <p className="lead">
-              {projects.length} projects: Claude Code skills, agents, developer tools and earlier full-stack work.
-            </p>
-          </div>
-        </section>
+const ProjectsPage = () => (
+  <PageShell>
+    <PageHead title="Everything I’ve grown" picture={<Scene name="weigh" priority />}>
+      <p>{PROJECT_COUNT} projects: Claude Code skills, agents, developer tools and earlier full-stack work.</p>
+    </PageHead>
+    <Wrap><ProjectIndex items={featured} heading="h2" /></Wrap>
+    <Section id="earlier" title="The early crops" scene="sunrise" intro={<p>Full-stack, cloud and ML work from before the agent era.</p>}>
+      <ProjectRows items={earlier} />
+    </Section>
+  </PageShell>
+)
 
-        <div className="wrap">
-          <ProjectIndex projects={featured} />
-        </div>
-
-        <section className="section">
-          <div className="wrap split">
-            <div>
-              <h2 className="h2">Earlier builds</h2>
-              <p className="t-body muted earlier-note">Full-stack, cloud and ML work from before the agent era.</p>
-            </div>
-            <ul className="rows">
-              {earlier.map((project) => (
-                <li key={project.slug}>
-                  <Link href={`/projects/${project.slug}`} className="link rows__name">{project.name}</Link>
-                  <span className="rows__value">{getProjectCard(project.slug).kind}</span>
-                  <p className="rows__line">{getProjectCard(project.slug).line}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      </main>
-      <SiteClosing />
-    </>
-  )
-}
+export default ProjectsPage

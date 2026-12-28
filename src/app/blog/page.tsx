@@ -1,35 +1,26 @@
 import type { Metadata } from "next"
 
 import { PostList } from "@/components/post-list"
-import { SiteClosing } from "@/components/site-closing"
-import { SiteHeader } from "@/components/site-header"
+import { PageHead } from "@/components/ui/page-head"
+import { PageShell } from "@/components/ui/page-shell"
+import { Scene } from "@/components/ui/scene"
+import { Wrap } from "@/components/ui/wrap"
 import { posts } from "@/data/content"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
-  title: "Writing — Jyothi Kumar",
+  title: "Writing, Jyothi Kumar",
   description:
     "Field notes from shipping AI agents for research, sales and GTM, and from building my own Claude Code tools.",
 }
 
-export default function BlogPage() {
-  return (
-    <>
-      <SiteHeader />
-      <main>
-        <section className="page-head">
-          <div className="wrap">
-            <h1 className="h1">Notes on agents, skills and Jev</h1>
-            <p className="lead">
-              Field notes from shipping agents for research, sales and GTM, and from building my own Claude Code tools.
-            </p>
-          </div>
-        </section>
-        <div className="wrap">
-          <PostList posts={posts} />
-        </div>
-      </main>
-      <SiteClosing />
-    </>
-  )
-}
+const BlogPage = () => (
+  <PageShell>
+    <PageHead title="Notes from the field" picture={<Scene name="call" priority />}>
+      <p>What worked, what broke and what I’d do again, from building agents for real teams.</p>
+    </PageHead>
+    <Wrap className="pb-section"><PostList posts={posts} heading="h2" /></Wrap>
+  </PageShell>
+)
+
+export default BlogPage
