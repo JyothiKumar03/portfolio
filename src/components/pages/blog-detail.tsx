@@ -1,42 +1,20 @@
 import Image from "next/image"
-import Link from "next/link"
-import type { ReactNode } from "react"
-import ReactMarkdown from "react-markdown"
-import remarkGfm from "remark-gfm"
 
-import { SiteClosing } from "@/components/site-closing"
-import { SiteHeader } from "@/components/site-header"
-import { posts, site, type Post } from "@/data/content"
+import { Prose } from "@/components/prose"
+import { NextRow } from "@/components/ui/next-row"
+import { PageHead } from "@/components/ui/page-head"
+import { PageShell } from "@/components/ui/page-shell"
+import { Halves } from "@/components/ui/halves"
+import { Row } from "@/components/ui/row"
+import { Scene } from "@/components/ui/scene"
+import { TextLink } from "@/components/ui/text-link"
+import { Wrap } from "@/components/ui/wrap"
+import { posts, type Post } from "@/data/content"
+import { MAILTO } from "@/data/nav"
+import { nextIn } from "@/lib/utils"
 
-function MdAnchor({ href, children }: { href?: string; children?: ReactNode }) {
-  const external = typeof href === "string" && /^https?:\/\//.test(href)
-  return (
-    <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
-      {children}
-    </a>
-  )
-}
-
-function MdTable({ children }: { children?: ReactNode }) {
-  return (
-    <div className="prose-table-wrap">
-      <table>{children}</table>
-    </div>
-  )
-}
-
-function Prose({ children }: { children: string }) {
-  return (
-    <div className="prose-post">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: MdAnchor, table: MdTable }}>
-        {children}
-      </ReactMarkdown>
-    </div>
-  )
-}
-
-// Splits an essay at its "## " headings, so each heading can stay in the margin beside its own text.
-function splitEssay(body: string) {
+/** Splits an essay at its "## " headings, so each heading can stay beside its own text. */
+const splitEssay = (body: string) => {
   const [intro, ...parts] = body.split(/^## /m)
   return {
     intro,
@@ -47,45 +25,33 @@ function splitEssay(body: string) {
   }
 }
 
-export function BlogDetail({ post }: { post: Post }) {
+const Byline = ({ post }: { post: Post }) => (
+  <div className="flex items-start gap-4">
+    <Image src="/images/profile.jpeg" alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
+    <p className="text-small text-muted">
+      Jyothi Kumar<br />{post.publishedAt}, {post.readTime}<br />
+      <TextLink href={MAILTO}>Write to me</TextLink>
+    </p>
+  </div>
+)
+
+export const BlogDetail = ({ post }: { post: Post }) => {
   const { intro, parts } = splitEssay(post.body)
-  const next = posts[(posts.findIndex((other) => other.slug === post.slug) + 1) % posts.length]
+  const next = nextIn(posts, post.slug)
 
   return (
-    <>
-      <SiteHeader />
-      <main>
-        <article className="wrap">
-          <header className="page-head">
-            <Link href="/blog" className="link t-small">All writing</Link>
-            <h1 className="h1">{post.title}</h1>
-          </header>
-
-          <div className="split part">
-            <div className="post-by">
-              <Image src="/images/profile.jpeg" alt="" width={56} height={56} />
-              <p className="t-small">
-                Jyothi Kumar<br />
-                {post.publishedAt}, {post.readTime}<br />
-                <a className="link" href={"mailto:" + site.email}>Write to me</a>
-              </p>
-            </div>
-            <div>
-              <p className="post-summary">{post.summary}</p>
-              <Prose>{intro}</Prose>
-            </div>
-          </div>
-
-          {parts.map((part) => (
-            <section key={part.title} className="split part">
-              <h2 className="h3 part-title">{part.title}</h2>
-              <Prose>{part.text}</Prose>
-            </section>
-          ))}
-          <p className="next">Next essay: <Link className="link" href={`/blog/${next.slug}`}>{next.title}</Link></p>
-        </article>
-      </main>
-      <SiteClosing />
-    </>
+    <PageShell>
+      <article>
+        <PageHead title={post.title} back={{ href: "/blog", label: "All writing" }} picture={<Scene name="sunrise" priority />}>
+          <p className="mb-8">{post.summary}</p>
+          <Byline post={post} />
+        </PageHead>
+        <Wrap>
+          <Halves left={null} className="pb-10"><div className="max-w-[56ch]"><Prose>{intro}</Prose></div></Halves>
+          {parts.map((part) => <Row key={part.title} title={part.title} as="h2" sticky><Prose>{part.text}</Prose></Row>)}
+        </Wrap>
+      </article>
+      <NextRow label="Next essay" href={`/blog/${next.slug}`} title={next.title} />
+    </PageShell>
   )
 }

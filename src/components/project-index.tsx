@@ -1,40 +1,23 @@
-import Link from "next/link"
+import type { ProjectItem } from "@/data/project-items"
 
-import { Screen } from "@/components/screen"
-import type { Project } from "@/data/content"
-import { getProjectCard } from "@/data/project-cards"
+import { ProjectCard } from "./project-card"
+import { Row } from "./ui/row"
+import { Rows } from "./ui/rows"
 
-// Projects with a real screen show it, the first one full width. The rest are a plain list.
-export function ProjectIndex({ projects }: { projects: Project[] }) {
-  const items = projects.map((project) => ({ ...getProjectCard(project.slug), slug: project.slug, name: project.name }))
+type ProjectListProps = { items: ProjectItem[]; heading?: "h2" | "h3" }
 
-  return (
-    <>
-      <ul className="shots">
-        {items.map((item, index) =>
-          item.screen ? (
-            <li key={item.slug}>
-              <Link href={`/projects/${item.slug}`} className="shot">
-                <Screen screen={item.screen} sizes={index === 0 ? "(max-width: 1280px) 100vw, 1280px" : "(max-width: 1023px) 100vw, 640px"} />
-                <h3 className="h3">{item.name}</h3>
-                <p>{item.line}</p>
-              </Link>
-            </li>
-          ) : null
-        )}
-      </ul>
-      <ul className="plain">
-        {items.map((item) =>
-          item.screen ? null : (
-            <li key={item.slug}>
-              <Link href={`/projects/${item.slug}`} className="plain-row">
-                <h3 className="h3">{item.name}</h3>
-                <p>{item.line}</p>
-              </Link>
-            </li>
-          )
-        )}
-      </ul>
-    </>
-  )
-}
+export const ProjectRows = ({ items, heading }: ProjectListProps) => (
+  <Rows>
+    {items.map((item) => <Row key={item.slug} href={`/projects/${item.slug}`} title={item.name} meta={item.kind} as={heading} compact><p>{item.line}</p></Row>)}
+  </Rows>
+)
+
+/** Projects with a screen in equal pairs, then the rest as rows. */
+export const ProjectIndex = ({ items, heading }: ProjectListProps) => (
+  <>
+    <div className="mb-14 grid gap-x-6 gap-y-12 sm:grid-cols-2">
+      {items.filter((item) => item.screen).map((item) => <ProjectCard key={item.slug} item={item} as={heading} />)}
+    </div>
+    <ProjectRows items={items.filter((item) => !item.screen)} heading={heading} />
+  </>
+)

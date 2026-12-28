@@ -1,29 +1,23 @@
 import Image from "next/image"
-import Link from "next/link"
 
-import { site } from "@/data/content"
+import { Petals } from "@/components/petals"
+import { buttonStyle } from "@/components/ui/button"
+import { Wrap } from "@/components/ui/wrap"
+import { currentSeason, farmImage } from "@/data/farm"
+import { MAILTO } from "@/data/nav"
 
-export function HeroSection() {
-  return (
-    <section id="top" className="hero">
-      <div className="wrap">
-        <h1 className="h1">I build AI agents that finish the job.</h1>
-        <div className="hero-text">
-          <p className="lead">
-            I&apos;m Jyothi Kumar, an applied AI engineer in Hyderabad, India. I lead a team of five building agents that
-            take manual work off other teams.
-          </p>
-          <div className="btn-row">
-            <a className="btn btn--primary" href={"mailto:" + site.email}>Email me</a>
-            <a className="link" href={site.social.github} target="_blank" rel="me noreferrer">GitHub</a>
-            <a className="link" href={site.social.linkedin} target="_blank" rel="me noreferrer">LinkedIn</a>
-            <Link className="link" href="/resume">Résumé</Link>
-          </div>
-        </div>
-        <div className="frame hero-photo">
-          <Image src="/images/profile.jpeg" alt="Jyothi Kumar Dummala" fill priority sizes="(max-width: 1023px) 100vw, 520px" />
-        </div>
-      </div>
-    </section>
-  )
-}
+/** The whole painting. Phones see its left side, where one farmhand plants under an open sky. */
+export const HeroSection = () => (
+  <section id="top" className="relative isolate min-h-svh overflow-hidden bg-sky">
+    <Image
+      src={farmImage("farm")} alt="Five brass farmhands at work on a farm in Telangana, between a paddy field and a large mango tree"
+      fill priority quality={90} sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" className="-z-10 object-cover object-[8%_100%] lg:object-[8%_70%] xl:object-[30%_70%]"
+    />
+    {currentSeason() === "blossom" ? <Petals /> : null}
+    <Wrap className="pt-[calc(var(--spacing-nav)+1.25rem)] lg:pt-[calc(var(--spacing-nav)+1.5svh)]">
+      <h1 className="max-w-[11ch] font-display text-display text-ink lg:max-w-[7em]">I put AI agents to work.</h1>
+      <p className="mt-4 max-w-[27rem] text-pretty xl:max-w-[31rem] text-ink">The dull work gets done, and your team gets its week back. <br className="max-xl:hidden" />I’m Jyothi Kumar, an applied AI engineer in Hyderabad.</p>
+      <a href={MAILTO} className={buttonStyle("primary", "md", "mt-5")}>Email me</a>
+    </Wrap>
+  </section>
+)

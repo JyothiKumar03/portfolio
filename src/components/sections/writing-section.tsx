@@ -1,20 +1,12 @@
-import Link from "next/link"
-
 import { PostList } from "@/components/post-list"
+import { Section } from "@/components/ui/section"
+import { TextLink } from "@/components/ui/text-link"
 import { posts } from "@/data/content"
 
 const HOME_POSTS = 3
 
-export function WritingSection() {
-  return (
-    <section id="writing" className="section">
-      <div className="wrap">
-        <div className="section-head section-head--row">
-          <h2 className="h2">Writing</h2>
-          <Link className="link" href="/blog">See all {posts.length} essays</Link>
-        </div>
-        <PostList posts={posts.slice(0, HOME_POSTS)} />
-      </div>
-    </section>
-  )
-}
+export const WritingSection = () => (
+  <Section id="writing" title="Notes from the field" scene="call" intro={<><p>What worked, what broke and what I’d do again, from building agents for real teams.</p><TextLink href="/blog" className="mt-5 inline-block">See all {posts.length} essays</TextLink></>}>
+    <PostList posts={posts.slice(0, HOME_POSTS)} />
+  </Section>
+)

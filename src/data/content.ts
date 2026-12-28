@@ -56,7 +56,7 @@ export const experience = [
     company: "InspireLabs (GrabOn)",
     role: "Senior Agentic AI Engineer",
     location: "",
-    dates: "Present",
+    dates: "Jun 2026 - Present",
     points: [
       "Lead a team of 5 building internal AI workflows and agents.",
       "Give each team its own workflows for day-to-day operations, with one goal: less manual work.",
@@ -111,6 +111,13 @@ export const experience = [
     ],
   },
 ] as const;
+
+export const toolGroups = [
+  { title: "Agents and models", list: "Claude, Claude Code, Codex, OpenAI, Gemini, DeepSeek, MCP, LangChain, Vercel AI SDK, RAG, fine-tuning, context engineering" },
+  { title: "Voice", list: "LiveKit, Deepgram, Twilio" },
+  { title: "Code", list: "TypeScript, Python, Next.js, React, Node.js, FastAPI, Express, Java, C++" },
+  { title: "Data and cloud", list: "PostgreSQL, MongoDB, MySQL, Redis, AWS, Bedrock, Google Cloud, Azure, Docker, Kubernetes, Jenkins" },
+]
 
 export type Project = {
   slug: string;
@@ -200,7 +207,7 @@ const allProjects: Project[] = [
       "FastAPI + Streamlit + PostgreSQL",
     ],
     problem:
-      "Manual peer review is slow, inconsistent, and doesn't scale. Reviewers apply different rubrics, miss key dimensions, and create bottlenecks.",
+      "Manual peer review is slow, inconsistent, and doesn’t scale. Reviewers apply different rubrics, miss key dimensions, and create bottlenecks.",
     approach:
       "Built a multi-agent pipeline with two sequential waves: Wave 1 runs Grammar, Novelty (with live Google Search), and Fact-Check agents concurrently; Wave 2 runs Consistency and Authenticity agents in parallel; a final Evaluator agent applies weighted scoring to produce a PASS/FAIL verdict.",
     value:
@@ -281,7 +288,7 @@ const allProjects: Project[] = [
       "Reliability patterns for production GenAI",
     ],
     problem:
-      "GenAI apps break when providers fail, outputs drift, and retries aren't standardized.",
+      "GenAI apps break when providers fail, outputs drift, and retries aren’t standardized.",
     approach:
       "Designed a unified interface with routing, retries, and fallbacks built-in.",
     value:
@@ -458,11 +465,11 @@ const allProjects: Project[] = [
       "Per-turn observability (STT, LLM, TTS, e2e latency)",
     ],
     problem:
-      "Language apps rely on tapping buttons and filling blanks. Learners never actually speak, so they can't build real conversation skills.",
+      "Language apps rely on tapping buttons and filling blanks. Learners never actually speak, so they can’t build real conversation skills.",
     approach:
       "Built a voice-first agent with Deepgram STT → GPT-4o tool dispatch → Cartesia TTS, running over LiveKit WebRTC. The agent switches between 5 modes (casual chat, structured lessons, quizzes, roleplay conversation, doubt resolution), semantically grades answers via LLM, persists sessions to Neon Postgres, and logs per-turn latency metrics.",
     value:
-      "Learners practice real spoken conversation, not screen-tapping. Every turn feels like talking to a real tutor, and the system gets smarter about each learner's progress.",
+      "Learners practice real spoken conversation, not screen-tapping. Every turn feels like talking to a real tutor, and the system gets smarter about each learner’s progress.",
     snapshot:
       "User speaks → Deepgram STT → GPT-4o picks a tool (lesson, quiz, roleplay, etc.) → Cartesia TTS talks back. All over LiveKit WebRTC with barge-in support, persistent sessions, and an admin UI for CRUD on lessons, quizzes, and questions.",
     stack: [
@@ -507,7 +514,7 @@ const allProjects: Project[] = [
     slug: "just-jev-it",
     name: "just-jev-it",
     summary:
-      "A Claude Code skill that audits an existing agent or codebase for LLM calls that only make a decision, and moves them to TypeSafe AI's Jev typed-decision model.",
+      "A Claude Code skill that audits an existing agent or codebase for LLM calls that only make a decision, and moves them to TypeSafe AI’s Jev typed-decision model.",
     highlights: [
       "Audit → Plan → Execute → Validate",
       "Approval gate before any edit",
@@ -517,7 +524,7 @@ const allProjects: Project[] = [
     problem:
       "Most agent codebases call a frontier LLM for jobs that are really classification: route this ticket, is this phishing, how severe is this. Then they re-parse free text back into an enum. That is slow, expensive, and fails on malformed output.",
     approach:
-      "The skill greps for LLM call sites and the if/switch branches that consume them, scores each one against a fit test (decides vs creates, closed answer space, one focused judgment, fits in state), writes before/after migrations to Jev's noul / choice / score primitives, stops for approval, applies only the approved edits, then validates with a case file against the real API or a clearly labelled simulated run.",
+      "The skill greps for LLM call sites and the if/switch branches that consume them, scores each one against a fit test (decides vs creates, closed answer space, one focused judgment, fits in state), writes before/after migrations to Jev’s noul / choice / score primitives, stops for approval, applies only the approved edits, then validates with a case file against the real API or a clearly labelled simulated run.",
     value:
       "Decision points move from seconds-long generative calls to typed answers with probabilities, while prose and reasoning stay on the LLM. Nothing changes without a reviewed plan.",
     snapshot:
@@ -546,7 +553,7 @@ const allProjects: Project[] = [
       "A local-first CLI and dashboard that reads Claude Code, Codex and OpenCode transcripts and shows where tokens went, which tools and skills ran, and where instructions were probably missed.",
     highlights: ["Claude Code + Codex + OpenCode", "Runs fully local", "Token burn by model", "Instruction-miss signals"],
     problem:
-      "Coding-agent transcripts hold an exact record of cost and behaviour, but each provider stores it differently and none gives a cross-agent view. Builders using two or three agents can't see what they are paying for.",
+      "Coding-agent transcripts hold an exact record of cost and behaviour, but each provider stores it differently and none gives a cross-agent view. Builders using two or three agents can’t see what they are paying for.",
     approach:
       "One dependency-free command scans the provider-owned transcript folders, runs each through a defensive source adapter, normalises models, tokens, tool and skill calls into a portable trace-token-report.json, and opens a dashboard built around four questions: who used the tokens, what did they do, when do they work best, and where did they miss explicit instructions.",
     value:
@@ -575,7 +582,7 @@ const allProjects: Project[] = [
       "An AI co-presenter: brief it by voice or text and it researches the topic, builds a cited deck with speaker notes, then presents it while you interrupt, ask questions or request changes.",
     highlights: ["Spoken or typed brief", "Cited research and speaker notes", "Interrupt mid-presentation", "HTML and PowerPoint export"],
     problem:
-      "A pitch takes research, a deck and a rehearsed talk. Most slide tools stop at the deck, and it's hard to tell where their claims came from.",
+      "A pitch takes research, a deck and a rehearsed talk. Most slide tools stop at the deck, and it’s hard to tell where their claims came from.",
     approach:
       "The host approves the research scope, then a worker saves verified findings with their sources. A planner builds the exact number of slides requested. Each deck is rendered in a real browser and checked for clipping, overlap and legibility, with up to three passes. During the live presentation, speaking over the agent stops its audio, pins the slide and sentence, answers from the evidence and resumes from the same point.",
     value:
@@ -591,7 +598,7 @@ const allProjects: Project[] = [
       "Website walkthroughs exported to PowerPoint",
     ],
     buildNotes: [
-      "Echo-aware speech detection separates the host's voice from the agent's own audio.",
+      "Echo-aware speech detection separates the host’s voice from the agent’s own audio.",
       "The planner checks whether the evidence supports the requested slide count before it builds the deck.",
       "Decks and research are saved as revisions, so the host presents exactly what they approved.",
     ],
@@ -605,7 +612,7 @@ const allProjects: Project[] = [
       "A voice presenter agent: give it an approved script and it plans the deck, narrates it beat by beat, calls slide tools on cue, takes audience questions and resumes from the exact checkpoint.",
     highlights: ["Script → beats → slides", "Pause for questions, resume on the beat", "Export to PPTX, PDF, HTML", "Postgres or JSON persistence"],
     problem:
-      "Slide decks are static while the talk around them isn't. Presenters lose their place on questions, and AI slide tools invent content the speaker never approved.",
+      "Slide decks are static while the talk around them isn’t. Presenters lose their place on questions, and AI slide tools invent content the speaker never approved.",
     approach:
       "A planner turns the script into faithful beats, each with narration and a full slide spec (charts only from numbers the script states). The presenter agent calls show_slide per beat; narration-done advances exactly one beat, so speech speed sets the pace. A spoken or typed question pauses progression, the answer is grounded in the script, current beat and a running context summary, then the agent resumes the saved beat.",
     value:
@@ -634,9 +641,9 @@ const allProjects: Project[] = [
       "An MCP server that lets a premium coding agent hand routine work to cheaper agents on other providers: stateful sessions, parallel workers, optional git worktrees.",
     highlights: ["Works in any MCP client", "Stateful worker sessions", "Parallel workers in worktrees", "One-line install"],
     problem:
-      "Paying top-tier rates for boilerplate, renames and 'read these 20 files' burns the orchestrator's tokens and fills its context with noise.",
+      "Paying top-tier rates for boilerplate, renames and 'read these 20 files’ burns the orchestrator’s tokens and fills its context with noise.",
     approach:
-      "spawn_open_session starts a worker (OpenCode, Claude or Codex), spawn_send hands it a task and returns a short result, and follow-ups to the same task_id keep full context. Workers run headless, in parallel, each optionally isolated in its own git worktree; a shared plan records each agent's responsibility.",
+      "spawn_open_session starts a worker (OpenCode, Claude or Codex), spawn_send hands it a task and returns a short result, and follow-ups to the same task_id keep full context. Workers run headless, in parallel, each optionally isolated in its own git worktree; a shared plan records each agent’s responsibility.",
     value:
       "The expensive agent stays on the work that needs it, the heavy context stays in the worker, and only a distilled summary comes back.",
     snapshot: "Your agent → MCP → agent-spawnkit → opencode serve over HTTP, or claude -p / codex exec as subprocesses. Ten spawn_* tools, self-documenting.",
@@ -660,13 +667,13 @@ const allProjects: Project[] = [
     slug: "critic-agent",
     name: "Critic Agent",
     summary:
-      "Evaluates a learner's code, brief or draft against a rubric it designs first, then returns scores, the top three gaps and one next best step.",
+      "Evaluates a learner’s code, brief or draft against a rubric it designs first, then returns scores, the top three gaps and one next best step.",
     highlights: ["Rubric planned before scoring", "Per-dimension evidence", "Score consistency flag", "Bun + Next.js + Neon"],
     problem:
       "Single-call AI feedback is vague and drifts toward whatever score the model already wants to give.",
     approach:
       "Two calls. A planner designs the rubric for the artifact type (dimensions, weights and guardrails against over- and under-scoring) without seeing the artifact. A scorer then applies that fixed rubric and returns structured scores with evidence. A consistency check flags a reported score that disagrees with the weighted average.",
-    value: "Feedback a learner can act on in the next revision, and a scorer that can't quietly move the goalposts.",
+    value: "Feedback a learner can act on in the next revision, and a scorer that can’t quietly move the goalposts.",
     snapshot: "Pick an artifact type, paste it, add context, and get an overall 1–5 score with confidence, per-dimension gaps and one precise next step.",
     stack: ["Bun", "Express + TypeScript", "Next.js 14", "Vercel AI SDK", "gpt-4.1-mini", "Neon Postgres"],
     role: ["Agent design", "Rubric prompting", "API + UI build"],
@@ -704,14 +711,14 @@ export const projects: Project[] = allProjects.filter(
 
 export const projectSlugs = projects.map((project) => project.slug);
 
-export function getProjectBySlug(slug: string) {
+export const getProjectBySlug = (slug: string) => {
   return projects.find((project) => project.slug === slug);
 }
 
 export const education = {
   school: "Keshav Memorial Institute of Technology (KMIT)",
   place: "Hyderabad, India",
-  degree: "Bachelor's in Computer Engineering",
+  degree: "Bachelor’s in Computer Engineering",
   gpa: "8.98",
   dates: "Dec 2020 - Jun 2024",
 } as const;
@@ -732,7 +739,7 @@ export const posts: Post[] = [
     slug: "just-jev-it",
     title: "Just Jev it: moving agent decisions off the LLM",
     summary:
-      "Why I built a Claude Code skill that finds the LLM calls in your agent that only make a decision, and moves them to Jev's typed answers, with an approval gate and honest validation.",
+      "Why I built a Claude Code skill that finds the LLM calls in your agent that only make a decision, and moves them to Jev’s typed answers, with an approval gate and honest validation.",
     publishedAt: "November 6, 2026",
     readTime: "6 min read",
     status: "Published",
@@ -853,7 +860,7 @@ Then point Claude Code at a repo and say "just jev it". You'll get a findings ta
   },
   {
     slug: "one-agent-skills-niche-agents",
-    title: "One agent, many skills, a few niche agents: the harness I'd bet on",
+    title: "One agent, many skills, a few niche agents: the harness I’d bet on",
     summary:
       "Why a single orchestrating agent with on-demand skills, narrow worker agents and typed decision calls beats both the giant prompt and the agent swarm, and why it keeps working as models improve.",
     publishedAt: "November 6, 2026",
@@ -1191,7 +1198,7 @@ More tokens in the prompt is almost never the answer. What scales is discipline 
 
 export const postSlugs = posts.map((post) => post.slug);
 
-export function getPostBySlug(slug: string) {
+export const getPostBySlug = (slug: string) => {
   return posts.find((post) => post.slug === slug);
 }
 
